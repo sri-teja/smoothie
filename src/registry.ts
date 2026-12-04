@@ -1,4 +1,4 @@
-export type Category = 'Images' | 'PDF' | 'Developer' | 'Text' | 'Security' | 'Utilities';
+export type Category = 'Images' | 'PDF' | 'Business' | 'Developer' | 'Text' | 'Security' | 'Utilities';
 
 /** A tool module renders into `root`. It may receive files dropped on the home page. */
 export type ToolModule = { default: (root: HTMLElement, files?: File[]) => void | (() => void) };
@@ -15,7 +15,7 @@ export interface Tool {
   load: () => Promise<ToolModule>;
 }
 
-export const CATEGORIES: Category[] = ['Images', 'PDF', 'Developer', 'Text', 'Security', 'Utilities'];
+export const CATEGORIES: Category[] = ['Images', 'PDF', 'Business', 'Developer', 'Text', 'Security', 'Utilities'];
 
 export const TOOLS: Tool[] = [
   {
@@ -47,6 +47,18 @@ export const TOOLS: Tool[] = [
     desc: 'Turn iPhone HEIC photos into JPG or PNG that open anywhere.',
     keywords: 'heic heif iphone apple photo convert jpg jpeg png',
     accepts: '.heic,.heif,image/heic,image/heif', load: () => import('./tools/heic-to-jpg'),
+  },
+  {
+    id: 'screenshot', name: 'Screenshot beautifier', cat: 'Images', icon: 'frame',
+    desc: 'Put a screenshot on a gradient with padding, shadow and a window frame.',
+    keywords: 'screenshot beautify mockup frame background shadow share',
+    accepts: 'image/*', load: () => import('./tools/screenshot'),
+  },
+  {
+    id: 'favicon', name: 'Favicon generator', cat: 'Images', icon: 'appicon',
+    desc: 'Every favicon and app icon size from one image or a letter, with the HTML.',
+    keywords: 'favicon ico app icon apple touch pwa manifest',
+    accepts: 'image/*', load: () => import('./tools/favicon'),
   },
   {
     id: 'merge-pdf', name: 'Merge PDF', cat: 'PDF', icon: 'merge',
@@ -89,6 +101,42 @@ export const TOOLS: Tool[] = [
     desc: 'Draw or type your signature and place it anywhere on the page.',
     keywords: 'sign signature pdf esign fill initials',
     accepts: 'application/pdf,.pdf', load: () => import('./tools/sign-pdf'),
+  },
+  {
+    id: 'watermark-pdf', name: 'Add watermark', cat: 'PDF', icon: 'droplet',
+    desc: 'Stamp text across every page, like DRAFT or CONFIDENTIAL.',
+    keywords: 'watermark stamp pdf draft confidential text',
+    accepts: 'application/pdf,.pdf', load: () => import('./tools/watermark-pdf'),
+  },
+  {
+    id: 'page-numbers', name: 'Add page numbers', cat: 'PDF', icon: 'numbers',
+    desc: 'Number your pages in any corner, with formats like Page 1 of 9.',
+    keywords: 'page numbers number pdf footer header bates',
+    accepts: 'application/pdf,.pdf', load: () => import('./tools/page-numbers'),
+  },
+  {
+    id: 'pdf-to-text', name: 'Extract text from PDF', cat: 'PDF', icon: 'filetext',
+    desc: 'Pull all the text out of a PDF, page by page, ready to copy.',
+    keywords: 'pdf text extract copy txt convert',
+    accepts: 'application/pdf,.pdf', load: () => import('./tools/pdf-to-text'),
+  },
+  {
+    id: 'pdf-metadata', name: 'Edit PDF metadata', cat: 'PDF', icon: 'tag',
+    desc: 'See and change the title, author and other hidden details, or wipe them.',
+    keywords: 'pdf metadata title author properties remove privacy',
+    accepts: 'application/pdf,.pdf', load: () => import('./tools/pdf-metadata'),
+  },
+  {
+    id: 'runway', name: 'Runway calculator', cat: 'Business', icon: 'runway',
+    desc: 'How many months your cash lasts, and when you hit default alive.',
+    keywords: 'runway burn rate cash startup months default alive',
+    load: () => import('./tools/runway'),
+  },
+  {
+    id: 'utm', name: 'UTM link builder', cat: 'Business', icon: 'link',
+    desc: 'Tag campaign links for analytics, then copy or turn them into a QR code.',
+    keywords: 'utm campaign link builder analytics google tracking marketing',
+    load: () => import('./tools/utm'),
   },
   {
     id: 'json', name: 'JSON formatter', cat: 'Developer', icon: 'braces',
@@ -163,6 +211,12 @@ export const TOOLS: Tool[] = [
     accepts: '.md,.markdown,text/markdown', load: () => import('./tools/markdown'),
   },
   {
+    id: 'text-cleaner', name: 'Text cleaner', cat: 'Text', icon: 'lines',
+    desc: 'Remove duplicate and empty lines, trim spaces, sort and tidy lists.',
+    keywords: 'text clean dedupe duplicate lines sort trim whitespace list',
+    accepts: 'text/plain,.txt', load: () => import('./tools/text-cleaner'),
+  },
+  {
     id: 'password', name: 'Password generator', cat: 'Security', icon: 'lock',
     desc: 'Strong random passwords and passphrases with a strength estimate.',
     keywords: 'password passphrase generate random secure strong',
@@ -179,6 +233,18 @@ export const TOOLS: Tool[] = [
     desc: 'HEX, RGB, HSL and OKLCH, plus a WCAG contrast check.',
     keywords: 'color colour hex rgb hsl oklch contrast wcag picker convert',
     load: () => import('./tools/color'),
+  },
+  {
+    id: 'gradient', name: 'CSS gradient', cat: 'Utilities', icon: 'gradient',
+    desc: 'Build linear, radial and conic gradients and copy the CSS.',
+    keywords: 'css gradient linear radial conic background color',
+    load: () => import('./tools/gradient'),
+  },
+  {
+    id: 'unit-converter', name: 'Unit converter', cat: 'Utilities', icon: 'ruler',
+    desc: 'Length, weight, temperature, area, volume, speed, data and time.',
+    keywords: 'unit convert length weight temperature kg lb cm inch celsius fahrenheit data',
+    load: () => import('./tools/unit-converter'),
   },
 ];
 

@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+.claude
+# Private local notes (design references, business constraints). Never commit.
+CLAUDE.local.md
+*.local.md

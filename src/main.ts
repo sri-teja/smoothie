@@ -19,6 +19,7 @@ let homeRoute: ((files: File[]) => void) | null = null;
 const FRUIT: Record<Category, [string, string, string]> = {
   Images: ['Strawberry', '#ffe4e8', '#e11d48'],
   PDF: ['Peach', '#ffeddc', '#ea580c'],
+  Business: ['Coconut', '#f3ece4', '#8a5a3c'],
   Developer: ['Blueberry', '#e6e9ff', '#4f46e5'],
   Text: ['Kiwi', '#ecf8d4', '#4d7c0f'],
   Security: ['Plum', '#f3e8ff', '#9333ea'],

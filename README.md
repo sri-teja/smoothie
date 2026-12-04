@@ -8,12 +8,13 @@ Everyday file, PDF and developer tools that run entirely in your browser. Nothin
 
 | Category | Tools |
 | --- | --- |
-| Images | Compress image (batch, convert, cap width), Resize image, Crop image, HEIC to JPG, Remove photo metadata |
-| PDF | Merge PDF, Split PDF, Compress PDF, Organize PDF (rotate, reorder, delete), Sign PDF, PDF to images, Images to PDF |
+| Images | Compress image (batch, convert, cap width), Resize image, Crop image, HEIC to JPG, Remove photo metadata, Screenshot beautifier, Favicon generator |
+| PDF | Merge PDF, Split PDF, Compress PDF, Organize PDF (rotate, reorder, delete), Sign PDF, Add watermark, Add page numbers, Extract text, Edit metadata, PDF to images, Images to PDF |
+| Business | Runway calculator, UTM link builder |
 | Developer | JSON formatter, CSV ↔ JSON, Regex tester, Encode / decode (Base64, URL, HTML), Hash generator, JWT decoder, UUID generator, Timestamp converter, Diff checker |
-| Text | Markdown preview, Word counter, Case converter |
+| Text | Markdown preview, Text cleaner, Word counter, Case converter |
 | Security | Password generator |
-| Utilities | QR code generator, Color converter |
+| Utilities | QR code generator, Color converter, CSS gradient, Unit converter |
 
 ## Run it
 
@@ -31,7 +32,7 @@ npm run preview
 
 ## How privacy is enforced
 
-- Every tool uses browser APIs only (Canvas, Web Crypto, File API) plus bundled open-source libraries (`pdf-lib`, `pdfjs-dist`, `heic2any`, `marked`, `dompurify`, `papaparse`, `qrcode`, `diff`). No CDN, no fonts from Google, no analytics.
+- Every tool uses browser APIs only (Canvas, Web Crypto, File API) plus bundled open-source libraries (`pdf-lib`, `pdfjs-dist`, `heic-to`, `marked`, `dompurify`, `papaparse`, `qrcode`, `diff`). No CDN, no fonts from Google, no analytics.
 - Deploys to GitHub Pages on every push to `main` (`.github/workflows/pages.yml`).
 - The production build injects a Content-Security-Policy with `connect-src 'none'`, so the page cannot make any network request even by accident.
 - A service worker caches the app after first load, so it keeps working offline and can be installed as an app.

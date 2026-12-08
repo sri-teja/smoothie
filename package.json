@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "og": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=2000 --screenshot=public/og.png scripts/og-card.html",
+    "icons": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --hide-scrollbars --virtual-time-budget=1000 --window-size=512,512 --force-device-scale-factor=1 --screenshot=public/icons/icon-512.png \"file://$PWD/scripts/icon.html\" && \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --hide-scrollbars --virtual-time-budget=1000 --window-size=512,512 --force-device-scale-factor=1 --screenshot=public/icons/maskable-512.png \"file://$PWD/scripts/icon.html?pad=0.22\" && sips -z 192 192 public/icons/icon-512.png --out public/icons/icon-192.png && sips -z 180 180 public/icons/icon-512.png --out public/icons/apple-touch-icon.png"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

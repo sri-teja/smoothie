@@ -198,6 +198,8 @@ export const ICONS: Record<string, string> = {
   gradient: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15 15 3"/><path d="M9 21 21 9"/><path d="M3 9l6-6"/><path d="M15 21l6-6"/>',
   lines: '<path d="M21 6H3"/><path d="M15 12H3"/><path d="M17 18H3"/><path d="m19 13 3 3-3 3"/>',
   ruler: '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
+  install: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
   arrow: '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',

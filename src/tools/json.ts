@@ -66,8 +66,10 @@ export default function (root: HTMLElement, initial?: File[]) {
     h('div', { class: 'panel panel-pad row between' },
       h('div', { class: 'row', style: 'align-items:center' },
         btn('Format', 'format'), btn('Minify', 'minify'), btn('Sort keys', 'sort'),
-        h('span', { class: 'muted' }, 'Indent'),
-        seg([['2', '2'], ['4', '4'], ['tab', 'Tab']], indent, (v) => { indent = v; if (mode !== 'minify') run(); })),
+        // Label and options wrap as one unit, so "Indent" never ends a line on its own.
+        h('span', { class: 'row', style: 'align-items:center;gap:8px;flex-wrap:nowrap' },
+          h('span', { class: 'muted' }, 'Indent'),
+          seg([['2', '2'], ['4', '4'], ['tab', 'Tab']], indent, (v) => { indent = v; if (mode !== 'minify') run(); }))),
       h('div', { class: 'row' },
         h('button', { class: 'btn btn-ghost btn-sm', onclick: () => fileIn.click() }, 'Open file'), fileIn,
         h('button', { class: 'btn btn-ghost btn-sm', onclick: () => output.value && copy(output.value) }, 'Copy'),

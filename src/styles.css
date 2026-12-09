@@ -305,8 +305,27 @@ input[type=checkbox] { accent-color: var(--ink); width: 16px; height: 16px; }
   .kv { grid-template-columns: 110px 1fr auto; }
 }
 @media (max-width: 480px) {
-  .wrap { padding: 0 16px; }
+  /* Only the side padding: a shorthand here would also wipe the hero's and sections' top and bottom padding. */
+  .wrap { padding-left: 16px; padding-right: 16px; }
   .nav-right .btn { display: none; }
+
+  /* Phone spacing: one rhythm of 40 / 56px instead of the desktop 72-88px gaps. */
+  .hero { padding-top: 40px; padding-bottom: 8px; }
+  .dropstage { margin-top: 36px; }
+  .stats { margin-top: 40px; }
+  .stat { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; padding: 16px 4px; text-align: left; }
+  .stat b { font-size: 32px; }
+  .section { padding-top: 56px; }
+  .section-head { gap: 16px; margin-bottom: 20px; }
+  .privacy { margin-top: 56px; gap: 28px; padding: 28px 20px; }
+  .privacy h2 { font-size: 34px; text-wrap: balance; }
+  .share-cta { margin-top: 24px; padding-top: 20px; }
+  .footer { margin-top: 56px; padding: 24px 0 32px; }
+  .footer .wrap { flex-direction: column; gap: 6px; }
+
+  /* Tool pages: more room for controls inside panels. */
+  .tool-head { padding: 32px 0 24px; }
+  .panel-pad { padding: 16px; }
 }
 .local-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
 .hero h1 .soft { color: var(--ink-3); }
@@ -487,6 +506,8 @@ input.num { text-align: right; }
 }
 @media (max-width: 480px) {
   .biz-3, .biz-inputs { grid-template-columns: 1fr; }
+  .biz-stats > div { padding: 14px 16px; }
+  .biz-stats b { font-size: 22px; }
 }
 
 /* ---------- Popover (share menu, install help) ---------- */
